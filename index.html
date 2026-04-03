@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decomposition - Biology Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .interactive-check {
+            border-left: 4px solid #3b82f6;
+            background: #eff6ff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .icon-box {
+            width: 60px; height: 60px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+        }
+
+        #liquid { transition: fill 1s linear; }
+        
+        .gas-bubble {
+            animation: bubble-up 3s infinite ease-in;
+            opacity: 0;
+        }
+        @keyframes bubble-up {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-80px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Header Section -->
+    <header class="hero-gradient text-white py-16 px-6 text-center shadow-lg mb-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl font-extrabold mb-4 tracking-tight">Decomposition</h1>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <span class="bg-blue-500/30 px-4 py-2 rounded-full border border-blue-400/30 text-sm">Decomposers</span>
+                <span class="bg-blue-500/30 px-4 py-2 rounded-full border border-blue-400/30 text-sm">Biogas</span>
+                <span class="bg-blue-500/30 px-4 py-2 rounded-full border border-blue-400/30 text-sm">Rate of Decay</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 space-y-16">
+
+        <!-- Learning Objectives -->
+        <section id="objectives" class="card p-8 border border-blue-100">
+            <h2 class="text-2xl font-bold mb-6 flex items-center text-blue-800">
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Learning Objectives
+            </h2>
+            <ul class="space-y-4 text-slate-600 list-disc pl-5">
+                <li>Explain how <strong>temperature, oxygen levels, and moisture</strong> affect the rate of biological decay.</li>
+                <li>Discuss the importance of decay in making <strong>compost</strong> and production of <strong>methane gas</strong> as fuel.</li>
+                <li>Explain how to investigate the effect of temperature on the rate of decay of fresh milk by measuring <strong>pH change</strong>.</li>
+            </ul>
+        </section>
+
+        <!-- What is Decomposition? -->
+        <section id="intro" class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6 text-slate-800">What is Decomposition?</h2>
+                <p class="text-lg text-slate-600 mb-4">
+                    Decomposition is the <strong>breakdown of dead organic matter</strong> by microorganisms. This process is essential for cycling elements like carbon back into the environment.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-4 bg-white rounded-lg shadow-sm border border-slate-100">
+                        <div class="icon-box bg-green-100 text-green-600">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Decomposers</h3>
+                            <p class="text-sm text-slate-500">Microorganisms (fungi, bacteria) that release enzymes to break down matter and release nutrients.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 bg-white rounded-lg shadow-sm border border-slate-100">
+                        <div class="icon-box bg-amber-100 text-amber-600">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Detritivores</h3>
+                            <p class="text-sm text-slate-500">Larger organisms (earthworms, beetles) that eat and digest dead matter to gain nutrients.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-2xl bg-slate-200 aspect-video flex items-center justify-center">
+                <svg viewBox="0 0 400 250" class="w-full h-full">
+                    <rect width="400" height="250" fill="#f1f5f9" />
+                    <circle cx="100" cy="180" r="40" fill="#78350f" opacity="0.8" />
+                    <rect x="90" y="140" width="20" height="60" fill="#d6d3d1" />
+                    <path d="M60 140 Q100 80 140 140 Z" fill="#b91c1c" />
+                    <circle cx="85" cy="115" r="5" fill="white" />
+                    <circle cx="115" cy="110" r="4" fill="white" />
+                    <path d="M200 200 L350 200 L275 120 Z" fill="#166534" />
+                    <path d="M0 250 Q200 230 400 250 L400 250 L0 250 Z" fill="#3f6212" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Factors Affecting Rate -->
+        <section id="factors" class="bg-white p-10 rounded-3xl shadow-sm border border-slate-100">
+            <h2 class="text-3xl font-bold mb-10 text-center">Factors Affecting Decay</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 border-b-4 border-red-500 rounded-xl bg-red-50">
+                    <div class="mb-4 inline-block p-4 bg-red-100 rounded-full text-red-600">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Temperature</h3>
+                    <p class="text-slate-600 text-sm">Higher temp increases activity until enzymes denature at extreme heat.</p>
+                </div>
+                <div class="text-center p-6 border-b-4 border-blue-400 rounded-xl bg-blue-50">
+                    <div class="mb-4 inline-block p-4 bg-blue-100 rounded-full text-blue-600">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Oxygen Levels</h3>
+                    <p class="text-slate-600 text-sm">Needed for aerobic respiration. Absence leads to anaerobic decay.</p>
+                </div>
+                <div class="text-center p-6 border-b-4 border-cyan-500 rounded-xl bg-cyan-50">
+                    <div class="mb-4 inline-block p-4 bg-cyan-100 rounded-full text-cyan-600">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.641.32a2 2 0 01-1.836 0l-.64-.32a6 6 0 00-3.86-.517l-2.388.477a2 2 0 00-1.022.547l-1.168 1.168a2 2 0 001.414 3.414h16a2 2 0 001.414-3.414l-1.168-1.168z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Moisture</h3>
+                    <p class="text-slate-600 text-sm">Speeds up enzyme secretion and breakdown of dead organic matter.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiment 1: Milk Decay & Time -->
+        <section id="experiment-milk" class="space-y-8">
+            <h2 class="text-3xl font-bold text-slate-800">Experiment: Rate of Milk Decay (Colour Change)</h2>
+            <div class="bg-indigo-900 text-white p-8 rounded-3xl shadow-xl">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-indigo-300">Method Summary</h3>
+                        <ol class="list-decimal pl-5 space-y-3 text-indigo-100">
+                            <li>Label two test tubes: Lipase and Milk Solution.</li>
+                            <li>Add 1cm³ lipase to the first tube.</li>
+                            <li>Add 2cm³ milk, cresol red, and sodium carbonate to the second.</li>
+                            <li>Equilibrate both tubes in a water bath to target temp.</li>
+                            <li>Mix and time until colour changes from <strong>purple</strong> to <strong>yellow</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md">
+                        <h4 class="font-bold mb-4">Why the colour change?</h4>
+                        <p class="text-sm opacity-80 mb-4">Milk contains lipids. Lipase breaks lipids into <strong>fatty acids</strong> and glycerol. Fatty acids lower the pH, changing the indicator from purple (alkaline) to yellow (acidic).</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-600 border-2 border-white shadow-lg"></div>
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                            <div class="w-12 h-12 rounded-full bg-yellow-400 border-2 border-white shadow-lg"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-8 border border-indigo-100 bg-slate-50">
+                <h3 class="text-2xl font-bold mb-6 text-indigo-800 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.641.32a2 2 0 01-1.836 0l-.64-.32a6 6 0 00-3.86-.517l-2.388.477a2 2 0 00-1.022.547l-1.168 1.168a2 2 0 001.414 3.414h16a2 2 0 001.414-3.414l-1.168-1.168z"></path></svg>
+                    Virtual Lab: Lipase & Colour Change
+                </h3>
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <label class="block font-bold mb-2">Select Temperature: <span id="tempValue" class="text-indigo-600">40</span>°C</label>
+                            <input type="range" id="tempSlider" min="10" max="90" step="5" value="40" class="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex items-center justify-between mt-6">
+                                <button id="startSim" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-bold hover:bg-indigo-700 transition shadow-lg active:scale-95">Start Reaction</button>
+                                <div class="text-right">
+                                    <p class="text-xs text-slate-400 uppercase tracking-widest font-bold">Timer</p>
+                                    <p id="timerDisplay" class="text-3xl font-mono font-bold text-slate-700">0.0s</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-10 bg-white rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
+                            <svg width="80" height="200" viewBox="0 0 80 200">
+                                <path d="M10 10 L10 180 Q10 195 40 195 Q70 195 70 180 L70 10" fill="none" stroke="#94a3b8" stroke-width="4"/>
+                                <path id="liquid" d="M14 60 L14 180 Q14 191 40 191 Q66 191 66 180 L66 60 Z" fill="#9333ea" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-64">
+                            <canvas id="resultsChart"></canvas>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr><th class="p-3 text-left">Temp (°C)</th><th class="p-3 text-left">Time (s)</th><th class="p-3 text-left text-indigo-600">Rate (1/t)</th></tr>
+                                </thead>
+                                <tbody id="resultsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-8 border-l-4 border-indigo-600 bg-indigo-50 shadow-inner">
+                <h3 class="text-xl font-bold mb-6 text-indigo-900 uppercase tracking-wide">Progress Check: Lipase Investigation</h3>
+                <div class="space-y-6">
+                    <div class="question-block">
+                        <p class="font-semibold mb-2">1. What are the independent and dependent variables?</p>
+                        <input type="text" class="w-full p-3 rounded-lg border border-indigo-200 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Enter answer here..." data-answer="independent temperature dependent time">
+                        <p class="feedback-msg mt-2 text-sm hidden"></p>
+                    </div>
+                    <div class="question-block">
+                        <p class="font-semibold mb-2">2. What are the control variables?</p>
+                        <input type="text" class="w-full p-3 rounded-lg border border-indigo-200 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Enter answer here..." data-answer="volume lipase milk solution">
+                        <p class="feedback-msg mt-2 text-sm hidden"></p>
+                    </div>
+                    <div class="question-block">
+                        <p class="font-semibold mb-2">3. State a source of error in this investigation.</p>
+                        <input type="text" class="w-full p-3 rounded-lg border border-indigo-200 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Enter answer here..." data-answer="measuring volumes reaction time stop clock">
+                        <p class="feedback-msg mt-2 text-sm hidden"></p>
+                    </div>
+                    <div class="question-block">
+                        <p class="font-semibold mb-2">4. Describe the pattern in the graph.</p>
+                        <textarea class="w-full p-3 rounded-lg border border-indigo-200 focus:ring-2 focus:ring-indigo-500 outline-none" rows="2" placeholder="Describe the trend..." data-answer="increases 40 decrease denature optimum"></textarea>
+                        <p class="feedback-msg mt-2 text-sm hidden"></p>
+                    </div>
+                    <button onclick="checkSectionAnswers(this)" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Mark My Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiment Section: pH Probe Simulation -->
+        <section id="experiment-ph" class="space-y-8">
+            <h2 class="text-3xl font-bold text-slate-800">Experiment: Decay by pH Change</h2>
+            <div class="bg-emerald-900 text-white p-8 rounded-3xl shadow-xl">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-emerald-300">Method Summary</h3>
+                        <ol class="list-decimal pl-5 space-y-3 text-emerald-100">
+                            <li>Set up water baths at 10°C, 20°C, and 30°C.</li>
+                            <li>Measure 10cm³ of milk into 3 beakers and measure initial pH.</li>
+                            <li>Cover with cling film and place in water baths.</li>
+                            <li>Measure pH every 24 hours for 72 hours.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md flex items-center justify-center">
+                        <div class="text-center"><div class="text-4xl font-bold mb-2">pH 6.4 → 4.5</div><p class="text-sm opacity-80 italic">Decay produces lactic acid, which lowers pH over time.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-8 border border-emerald-100 bg-slate-50">
+                <h3 class="text-2xl font-bold mb-6 text-emerald-800 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Virtual Lab: pH Probe Investigation
+                </h3>
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <p class="font-bold mb-4">Advance Time Simulation</p>
+                            <div class="flex gap-4">
+                                <button id="advance24h" class="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition">Advance 24 Hours</button>
+                                <button id="resetPhSim" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-bold hover:bg-slate-300 transition">Reset</button>
+                            </div>
+                            <div class="mt-6 flex justify-between items-end">
+                                <div><p class="text-xs text-slate-400 uppercase tracking-widest font-bold">Elapsed Time</p><p id="phTimeDisplay" class="text-3xl font-bold text-slate-700">0 Hours</p></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center"><p class="text-xs font-bold mb-2">10°C</p><div class="h-24 w-full bg-slate-100 rounded-lg relative overflow-hidden mb-2"><div id="liquid10" class="absolute bottom-0 left-0 w-full bg-emerald-50" style="height: 60%"></div><div class="absolute inset-0 flex items-center justify-center font-mono font-bold text-emerald-800" id="ph10">6.4</div></div></div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center"><p class="text-xs font-bold mb-2">20°C</p><div class="h-24 w-full bg-slate-100 rounded-lg relative overflow-hidden mb-2"><div id="liquid20" class="absolute bottom-0 left-0 w-full bg-emerald-100" style="height: 60%"></div><div class="absolute inset-0 flex items-center justify-center font-mono font-bold text-emerald-800" id="ph20">6.4</div></div></div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center"><p class="text-xs font-bold mb-2">30°C</p><div class="h-24 w-full bg-slate-100 rounded-lg relative overflow-hidden mb-2"><div id="liquid30" class="absolute bottom-0 left-0 w-full bg-emerald-200" style="height: 60%"></div><div class="absolute inset-0 flex items-center justify-center font-mono font-bold text-emerald-800" id="ph30">6.4</div></div></div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 h-64"><canvas id="phChart"></canvas></div>
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+                            <table class="w-full text-sm text-center">
+                                <thead class="bg-slate-50 border-b border-slate-200"><tr><th class="p-2">Hours</th><th class="p-2">10°C pH</th><th class="p-2">20°C pH</th><th class="p-2">30°C pH</th></tr></thead>
+                                <tbody id="phTableBody"><tr><td class="p-2">0</td><td class="p-2">6.4</td><td class="p-2">6.4</td><td class="p-2">6.4</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-8 border-l-4 border-emerald-600 bg-emerald-50 shadow-inner">
+                <h3 class="text-xl font-bold mb-6 text-emerald-900 uppercase tracking-wide">Progress Check: pH Investigation</h3>
+                <div class="space-y-6">
+                    <div class="question-block">
+                        <p class="font-semibold mb-2">1. State the independent and dependent variables in this investigation.</p>
+                        <input type="text" class="w-full p-3 rounded-lg border border-indigo-200 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Enter answer here..." data-answer="independent temperature dependent ph">
+                        <p class="feedback-msg mt-2 text-sm hidden"></p>
+                    </div>
+                    <div class="question-block">
+                        <p class="font-semibold mb-2">2. State the control variables in this investigation.</p>
+                        <input type="text" class="w-full p-3 rounded-lg border border-indigo-200 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Enter answer here..." data-answer="volume type milk">
+                        <p class="feedback-msg mt-2 text-sm hidden"></p>
+                    </div>
+                    <div class="question-block">
+                        <p class="font-semibold mb-2">3. Describe the pattern in the graph.</p>
+                        <textarea class="w-full p-3 rounded-lg border border-indigo-200 focus:ring-2 focus:ring-emerald-500 outline-none" rows="2" placeholder="Describe the trend..." data-answer="higher temperature faster decrease drop lower"></textarea>
+                        <p class="feedback-msg mt-2 text-sm hidden"></p>
+                    </div>
+                    <button onclick="checkSectionAnswers(this)" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-emerald-700 transition">Mark My Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biogas Generator Simulation -->
+        <section id="biogas-simulation" class="space-y-8">
+            <h2 class="text-3xl font-bold text-slate-800">Anaerobic Decay: Biogas Generator</h2>
+            <div class="bg-amber-900 text-white p-8 rounded-3xl shadow-xl">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-amber-300">How it Works</h3>
+                        <p class="text-amber-100 leading-relaxed mb-4">
+                            In the <strong>absence of oxygen</strong> (anaerobic), microorganisms break down slurry (waste) to produce <strong>biogas</strong> (mostly methane). 
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 text-amber-200 text-sm">
+                            <li><strong>Inputs:</strong> Slurry (animal waste, food waste)</li>
+                            <li><strong>Environment:</strong> Underground (for heat/anaerobic)</li>
+                            <li><strong>Outputs:</strong> Methane (fuel) and Fertiliser (slurry)</li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="p-6 bg-white/10 rounded-2xl border border-white/20 text-center">
+                            <div class="text-3xl font-bold text-amber-400">CH₄ + CO₂</div>
+                            <p class="text-xs uppercase tracking-widest mt-2">Biogas Composition</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-8 border border-amber-200 bg-amber-50">
+                <h3 class="text-2xl font-bold mb-6 text-amber-800 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Interactive Biogas Plant
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="relative bg-white p-8 rounded-3xl shadow-inner border border-amber-100 h-96 flex flex-col justify-between overflow-hidden">
+                        <div id="gasTank" class="absolute top-0 left-0 w-full bg-blue-100/30 transition-all duration-1000" style="height: 10%">
+                            <div class="absolute bottom-4 w-full text-center text-xs font-bold text-blue-500 uppercase">Methane Tank</div>
+                        </div>
+                        <div id="digesterContent" class="absolute bottom-0 left-0 w-full bg-amber-800/40 transition-all duration-1000" style="height: 40%">
+                            <div id="bubbles" class="hidden absolute inset-0">
+                                <div class="gas-bubble absolute left-1/4 bottom-0 w-3 h-3 bg-white/60 rounded-full"></div>
+                                <div class="gas-bubble absolute left-1/2 bottom-10 w-4 h-4 bg-white/40 rounded-full" style="animation-delay: 1s"></div>
+                                <div class="gas-bubble absolute left-3/4 bottom-5 w-2 h-2 bg-white/50 rounded-full" style="animation-delay: 0.5s"></div>
+                            </div>
+                            <div class="absolute top-4 w-full text-center text-xs font-bold text-amber-900 uppercase">Digester Slurry</div>
+                        </div>
+                        <div class="z-10 flex justify-between w-full">
+                            <div class="bg-white/80 p-2 rounded-lg border text-xs"><strong>Temp:</strong> <span id="digesterTemp">35</span>°C</div>
+                            <div class="bg-white/80 p-2 rounded-lg border text-xs text-right"><strong>Methane:</strong> <span id="methaneLevel">0</span>%</div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-white rounded-2xl border shadow-sm">
+                            <p class="font-bold mb-4">Operator Dashboard</p>
+                            <button id="addSlurryBtn" class="w-full bg-amber-700 text-white py-3 rounded-xl font-bold hover:bg-amber-800 transition mb-3">Feed Digester (Add Slurry)</button>
+                            <div class="flex items-center gap-4 p-3 bg-amber-50 rounded-lg border border-amber-100">
+                                <span class="text-xs font-bold">Conditions:</span>
+                                <span id="anaerobicStatus" class="text-xs font-bold text-green-600">✓ ANAEROBIC</span>
+                            </div>
+                        </div>
+                        <div id="gasUtility" class="hidden p-6 bg-blue-50 rounded-2xl border border-blue-200 animate-pulse">
+                            <p class="text-blue-800 font-bold mb-2">Biogas Collected!</p>
+                            <button onclick="burnGas()" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700">Burn for Electricity</button>
+                        </div>
+                        <div class="p-6 bg-white rounded-2xl border shadow-sm">
+                            <p class="font-bold mb-2 text-sm">Why is it kept underground?</p>
+                            <input type="text" id="biogasQ" class="w-full p-2 text-sm border rounded outline-none" placeholder="Enter reason..." data-answer="heat anaerobic temperature insulation pressure">
+                            <button onclick="checkBiogasAnswer()" class="mt-2 text-xs bg-slate-800 text-white px-3 py-1 rounded">Check Answer</button>
+                            <p id="biogasFeedback" class="hidden mt-2 text-xs font-bold"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compost & Biogas Content -->
+        <section id="applications" class="grid md:grid-cols-2 gap-8">
+            <div class="card p-8 bg-green-50 border-green-200 border">
+                <h2 class="text-2xl font-bold mb-4 text-green-800">Compost & Manure</h2>
+                <p class="text-slate-700 mb-4">Used as natural fertilisers. Decomposers break down proteins and urea to release <strong>nitrates</strong>, which plants absorb for growth.</p>
+                <ul class="space-y-2 text-sm text-green-700">
+                    <li class="flex items-center"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg>Recycles nitrogen into soil</li>
+                    <li class="flex items-center"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg>Reduces waste in landfills</li>
+                </ul>
+            </div>
+            <div class="card p-8 bg-orange-50 border-orange-200 border">
+                <h2 class="text-2xl font-bold mb-4 text-orange-800">Biogas Generators</h2>
+                <p class="text-slate-700 mb-4">Use <strong>anaerobic decay</strong> (no oxygen) to produce <strong>methane</strong> gas, which can be used as a renewable fuel source.</p>
+                <div class="p-3 bg-white/50 rounded-lg border border-orange-100 text-xs">
+                    <strong>Fact:</strong> Biogas can be used for cooking, heating, and generating electricity.
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Simulation & Theory Check -->
+        <section id="final-theory-check" class="space-y-8">
+            <div class="card p-8 border-l-4 border-slate-800 bg-white shadow-lg">
+                <h3 class="text-2xl font-bold mb-8 text-slate-900 uppercase tracking-wide border-b pb-4">Progress Check</h3>
+                <div class="space-y-8">
+                    <!-- Q1 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-800 mb-2">1. What is the main gas produced in a biogas digester?</p>
+                        <input type="text" class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-slate-500 focus:ring-0 outline-none transition-all" placeholder="Type your answer..." data-answer="methane">
+                        <p class="feedback-msg mt-3 text-sm font-medium hidden"></p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-800 mb-2">2. How do holes in a compost bin help materials to decay faster?</p>
+                        <textarea class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-slate-500 focus:ring-0 outline-none transition-all" rows="2" placeholder="Type your answer..." data-answer="oxygen aerobic respiration faster"></textarea>
+                        <p class="feedback-msg mt-3 text-sm font-medium hidden"></p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-800 mb-2">3. Why is soil mixed with dead organic matter in the compost?</p>
+                        <textarea class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-slate-500 focus:ring-0 outline-none transition-all" rows="2" placeholder="Type your answer..." data-answer="microorganisms bacteria fungi decomposers nutrients"></textarea>
+                        <p class="feedback-msg mt-3 text-sm font-medium hidden"></p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-800 mb-2">4. Why should the organic matter fed into a biodigester be kept low (underground)?</p>
+                        <textarea class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-slate-500 focus:ring-0 outline-none transition-all" rows="2" placeholder="Type your answer..." data-answer="temperature constant heat insulation anaerobic"></textarea>
+                        <p class="feedback-msg mt-3 text-sm font-medium hidden"></p>
+                    </div>
+
+                    <div class="flex justify-center pt-4">
+                        <button onclick="checkSectionAnswers(this)" class="bg-slate-900 text-white px-10 py-4 rounded-full font-bold hover:bg-slate-700 transition shadow-xl active:scale-95">Mark Answers</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pt-8"><button onclick="location.reload()" class="bg-slate-800 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-slate-700 transition-colors">Reset Entire Lesson</button></div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 py-10 bg-slate-100 text-center text-slate-400 text-sm">
+        &copy; 2025 - Decomposition Learning Module
+    </footer>
+
+    <script>
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function checkSectionAnswers(btn) {
+            const container = btn.closest('.card');
+            const inputs = container.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                const userVal = input.value.toLowerCase().trim();
+                const keywords = input.getAttribute('data-answer').split(' ');
+                const feedback = input.nextElementSibling;
+                let matches = 0;
+                keywords.forEach(word => { if (userVal.includes(word)) matches++; });
+                feedback.classList.remove('hidden');
+                
+                const threshold = (keywords.length > 3) ? 2 : 1;
+
+                if (matches >= threshold) {
+                    input.classList.remove('border-red-300', 'border-slate-200'); 
+                    input.classList.add('border-green-500', 'bg-green-50');
+                    feedback.innerText = "✓ Correct! Well done for identifying key scientific terms.";
+                    feedback.className = "feedback-msg mt-3 text-sm font-bold text-green-600";
+                } else {
+                    input.classList.remove('border-green-500', 'border-slate-200'); 
+                    input.classList.add('border-red-500', 'bg-red-50');
+                    feedback.innerText = "✗ Not quite. Try to use scientific keywords like " + keywords.slice(0, 2).join(" or ") + ".";
+                    feedback.className = "feedback-msg mt-3 text-sm font-bold text-red-600";
+                }
+            });
+        }
+
+        // --- Virtual Lab Simulation Code (Lipase/Colour) ---
+        const tempSlider = document.getElementById('tempSlider');
+        const tempDisplay = document.getElementById('tempValue');
+        const startBtn = document.getElementById('startSim');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const liquid = document.getElementById('liquid');
+        const resultsBody = document.getElementById('resultsBody');
+        const ctx = document.getElementById('resultsChart').getContext('2d');
+        let simulationRunning = false;
+        let chart;
+
+        function initChart() {
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: { labels: [], datasets: [{ label: 'Rate of Decay (1/s)', data: [], borderColor: '#6366f1', backgroundColor: 'rgba(99, 102, 241, 0.1)', fill: true, tension: 0.4, pointRadius: 5 }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { title: { display: true, text: 'Temp (°C)' } }, y: { title: { display: true, text: 'Rate' }, beginAtZero: true } } }
+            });
+        }
+        initChart();
+        tempSlider.addEventListener('input', () => { tempDisplay.innerText = tempSlider.value; });
+        startBtn.addEventListener('click', () => {
+            if (simulationRunning) return;
+            const temp = parseInt(tempSlider.value);
+            let calculatedTime = (temp <= 40) ? 220 + 2 * Math.pow(temp - 40, 2) : 220 + 5 * Math.pow(temp - 40, 2);
+            simulationRunning = true; startBtn.disabled = true; startBtn.innerText = "Simulating...";
+            liquid.style.fill = "#9333ea";
+            let timerInterval = setInterval(() => {
+                let currentVal = parseFloat(timerDisplay.innerText);
+                if (currentVal < calculatedTime) timerDisplay.innerText = (currentVal + (calculatedTime/20)).toFixed(1) + "s";
+            }, 50);
+            setTimeout(() => { liquid.style.fill = "#facc15"; }, 100);
+            setTimeout(() => {
+                clearInterval(timerInterval); timerDisplay.innerText = calculatedTime.toFixed(1) + "s";
+                const rate = (1 / calculatedTime).toFixed(5);
+                const row = document.createElement('tr'); row.innerHTML = `<td class="p-3">${temp}°C</td><td class="p-3">${calculatedTime.toFixed(1)}s</td><td class="p-3 font-bold text-indigo-600">${rate}</td>`;
+                resultsBody.prepend(row);
+                chart.data.labels.push(temp); chart.data.datasets[0].data.push(parseFloat(rate));
+                const combined = chart.data.labels.map((label, i) => ({ label: label, data: chart.data.datasets[0].data[i] }));
+                combined.sort((a, b) => a.label - b.label);
+                chart.data.labels = combined.map(item => item.label); chart.data.datasets[0].data = combined.map(item => item.data);
+                chart.update();
+                simulationRunning = false; startBtn.disabled = false; startBtn.innerText = "Start Reaction";
+            }, 2000);
+        });
+
+        // --- Virtual Lab Simulation Code (pH Probe) ---
+        const phData = { 10: [6.4, 6.3, 6.0, 5.9], 20: [6.4, 6.0, 5.6, 5.3], 30: [6.4, 5.4, 5.0, 4.5] };
+        let currentPhHours = 0;
+        const phTimeDisplay = document.getElementById('phTimeDisplay');
+        const phTableBody = document.getElementById('phTableBody');
+        const phCtx = document.getElementById('phChart').getContext('2d');
+        let phChartInstance;
+
+        function initPhChart() {
+            phChartInstance = new Chart(phCtx, {
+                type: 'line',
+                data: { labels: [0], datasets: [{ label: '10°C', data: [6.4], borderColor: '#10b981' }, { label: '20°C', data: [6.4], borderColor: '#3b82f6' }, { label: '30°C', data: [6.4], borderColor: '#f59e0b' }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 4, max: 7 }, x: { title: { display: true, text: 'Hours' } } } }
+            });
+        }
+        initPhChart();
+        document.getElementById('advance24h').addEventListener('click', () => {
+            if (currentPhHours >= 72) return;
+            currentPhHours += 24; const idx = currentPhHours / 24;
+            const p10 = phData[10][idx], p20 = phData[20][idx], p30 = phData[30][idx];
+            document.getElementById('ph10').innerText = p10; document.getElementById('ph20').innerText = p20; document.getElementById('ph30').innerText = p30;
+            phTimeDisplay.innerText = currentPhHours + " Hours";
+            document.getElementById('liquid10').style.opacity = 1 - (6.4 - p10); document.getElementById('liquid20').style.opacity = 1 - (6.4 - p20); document.getElementById('liquid30').style.opacity = 1 - (6.4 - p30);
+            const row = document.createElement('tr'); row.innerHTML = `<td class="p-2">${currentPhHours}</td><td>${p10}</td><td>${p20}</td><td>${p30}</td>`;
+            phTableBody.appendChild(row);
+            phChartInstance.data.labels.push(currentPhHours); phChartInstance.data.datasets[0].data.push(p10); phChartInstance.data.datasets[1].data.push(p20); phChartInstance.data.datasets[2].data.push(p30);
+            phChartInstance.update();
+        });
+        document.getElementById('resetPhSim').addEventListener('click', () => {
+            currentPhHours = 0; phTimeDisplay.innerText = "0 Hours";
+            document.getElementById('ph10').innerText = "6.4"; document.getElementById('ph20').innerText = "6.4"; document.getElementById('ph30').innerText = "6.4";
+            phTableBody.innerHTML = '<tr><td class="p-2">0</td><td>6.4</td><td>6.4</td><td>6.4</td></tr>';
+            phChartInstance.data.labels = [0]; phChartInstance.data.datasets.forEach(d => d.data = [6.4]); phChartInstance.update();
+        });
+
+        // --- Biogas Simulation Logic ---
+        const addSlurryBtn = document.getElementById('addSlurryBtn');
+        const methaneLevel = document.getElementById('methaneLevel');
+        const gasTank = document.getElementById('gasTank');
+        const digesterContent = document.getElementById('digesterContent');
+        const bubbles = document.getElementById('bubbles');
+        const gasUtility = document.getElementById('gasUtility');
+        let methaneVal = 0;
+        let isFeeding = false;
+
+        addSlurryBtn.addEventListener('click', () => {
+            if (isFeeding) return;
+            isFeeding = true;
+            addSlurryBtn.disabled = true;
+            addSlurryBtn.innerText = "Feeding...";
+            digesterContent.style.height = "50%";
+            bubbles.classList.remove('hidden');
+            const interval = setInterval(() => {
+                methaneVal += 5;
+                methaneLevel.innerText = methaneVal;
+                gasTank.style.height = (10 + (methaneVal / 1.5)) + "%";
+                if (methaneVal >= 100) {
+                    clearInterval(interval);
+                    gasUtility.classList.remove('hidden');
+                    addSlurryBtn.innerText = "Digester Full";
+                    bubbles.classList.add('hidden');
+                }
+            }, 300);
+        });
+
+        function burnGas() {
+            methaneVal = 0;
+            methaneLevel.innerText = "0";
+            gasTank.style.height = "10%";
+            digesterContent.style.height = "40%";
+            gasUtility.classList.add('hidden');
+            addSlurryBtn.disabled = false;
+            addSlurryBtn.innerText = "Feed Digester (Add Slurry)";
+            isFeeding = false;
+        }
+
+        function checkBiogasAnswer() {
+            const input = document.getElementById('biogasQ');
+            const feedback = document.getElementById('biogasFeedback');
+            const userVal = input.value.toLowerCase();
+            const keywords = input.dataset.answer.split(' ');
+            let matches = keywords.filter(k => userVal.includes(k)).length;
+            feedback.classList.remove('hidden');
+            if (matches >= 1) {
+                feedback.innerText = "✓ Correct! Underground placement helps maintain constant high temperatures and ensures anaerobic conditions.";
+                feedback.className = "mt-2 text-xs font-bold text-green-600";
+            } else {
+                feedback.innerText = "✗ Not quite. Think about heat and oxygen.";
+                feedback.className = "mt-2 text-xs font-bold text-red-600";
+            }
+        }
+    </script>
+</body>
+</html>
